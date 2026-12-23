@@ -12,3 +12,5 @@
 
 /* Studio colors: green + red, typographic identity. */
 .hero .ghost{border-color:#f5798380;color:#ffd5d8}.hero .ghost:hover{border-color:var(--red);background:#442b34}.hero-visual{background:radial-gradient(ellipse at 20% 48%,#236047 0,transparent 56%),radial-gradient(ellipse at 95% 8%,#723c48 0,transparent 58%),#102831}.nav-cta{color:var(--red)}
+
+.studio-logo{width:66px;height:66px;object-fit:contain;flex-shrink:0}.footer-inner .studio-logo{width:56px;height:56px}@media(max-width:600px){.studio-logo{width:48px;height:48px}.brand{gap:5px}}
