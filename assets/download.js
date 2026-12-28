@@ -7,17 +7,17 @@
   // iPadOS may request a desktop-class Mac Safari user-agent.
   const ipadDesktop = (/Macintosh/i.test(ua) || platform === 'MacIntel') && Number(navigator.maxTouchPoints) > 1;
   const device = /Android/i.test(ua) ? 'android' : (/\b(?:iPhone|iPad|iPod)\b/i.test(ua) || ipadDesktop) ? 'ios' : null;
-  function officialDestination(kind) {
-    const anchor = root.querySelector('a[data-download-platform="' + kind + '"]');
+  function officialDestination(kind, fromBeta = beta, scope = root) {
+    const anchor = scope.querySelector('a[data-download-platform="' + kind + '"]');
     if (!anchor) return null;
     let url;
     try { url = new URL(anchor.href); } catch (_) { return null; }
     if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash) return null;
     const trusted = kind === 'android'
-      ? url.hostname === 'play.google.com' && (beta
+      ? url.hostname === 'play.google.com' && (fromBeta
         ? /^\/apps\/testing\/[a-zA-Z0-9_.]+$/.test(url.pathname) && !url.search
         : url.pathname === '/store/apps/details' && /^[a-zA-Z0-9_.]+$/.test(url.searchParams.get('id') || '') && [...url.searchParams.keys()].every(k => k === 'id'))
-      : beta ? url.hostname === 'testflight.apple.com' && /^\/join\/[A-Za-z0-9]+$/.test(url.pathname) && !url.search
+      : fromBeta ? url.hostname === 'testflight.apple.com' && /^\/join\/[A-Za-z0-9]+$/.test(url.pathname) && !url.search
       : url.hostname === 'apps.apple.com' && /^\/br\/app\/id\d+$/.test(url.pathname) && !url.search;
     return trusted ? url : null;
   }
@@ -52,6 +52,8 @@
       email.placeholder = 'voce@gmail.com';
       email.maxLength = 254;
       email.required = true;
+      email.pattern = '[^@ ]+@[^@ ]+[.][^@ ]+';
+      email.title = 'Informe um e-mail completo, como nome@gmail.com.';
       email.setAttribute('aria-describedby', 'beta-interest-privacy');
       const privacy = document.createElement('p');
       privacy.id = 'beta-interest-privacy';
@@ -70,6 +72,25 @@
         window.location.assign('https://wa.me/5551997776576?text=' + encodeURIComponent(message));
       });
       card.append(form);
+      // The beta sibling page remains the single source of official links.
+      // Never send the email in this fetch; it loads only public static markup.
+      const betaPage = new URL('../beta/baixar/', window.location.href);
+      fetch(betaPage.href, { credentials: 'omit' })
+        .then(response => response.ok ? response.text() : '')
+        .then(markup => {
+          if (!markup) return;
+          const betaDocument = new DOMParser().parseFromString(markup, 'text/html');
+          const betaRoot = betaDocument.querySelector('[data-download-page][data-channel="beta"]');
+          if (!betaRoot) return;
+          const betaUrl = officialDestination('android', true, betaRoot);
+          if (!betaUrl) return;
+          const existing = document.createElement('a');
+          existing.className = 'button ghost beta-existing-download';
+          existing.href = betaUrl.href;
+          existing.textContent = 'Já está no beta? Baixe aqui! ↗';
+          card.append(existing);
+        })
+        .catch(() => { /* Keep the original beta navigation available. */ });
       if (device === 'android') root.classList.add('android-beta-view');
     }
   }
