@@ -28,3 +28,33 @@
 
 /* Android beta interest, shared by every public download page. */
 .beta-interest-form{display:grid;gap:10px;margin-top:2px}.beta-interest-form label{font-weight:700;font-size:14px;color:var(--text)}.beta-interest-form input{width:100%;min-width:0;border-radius:12px;background:#0b1d26;border:1px solid #54767b;color:var(--text);padding:13px 14px;font-size:16px}.beta-interest-form input::placeholder{color:#91a9ad}.beta-interest-form .beta-interest-submit{cursor:pointer;min-height:48px;text-align:center;border:0}.beta-interest-form .beta-interest-submit:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.beta-interest-form .beta-interest-privacy{font-size:12px;line-height:1.5;margin:0;color:var(--muted)}.android-beta-view .platform-grid{grid-template-columns:minmax(0,1fr)}.android-beta-view .platform-card:has(.beta-interest-form){border-color:var(--green);box-shadow:0 0 0 1px #80dea433}.android-beta-view .download-title h1{overflow-wrap:anywhere}
+
+/* Direct install CTA: visually distinct from the green WhatsApp signup.
+   Keep the verified beta URL and the form behavior unchanged. */
+.platform-card .beta-existing-download{
+  min-height:60px;
+  margin-top:4px;
+  padding:15px 18px;
+  border:2px solid #ffda9b;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ffe0a3 0%,#ffc475 100%);
+  color:#17232a;
+  font-size:16px;
+  font-weight:850;
+  line-height:1.3;
+  box-shadow:0 4px 0 #a95c28,0 8px 22px #f2a25a38;
+}
+.platform-card .beta-existing-download:hover{
+  background:#ffe7b7;
+  border-color:#fff0cf;
+  color:#17232a;
+}
+.platform-card .beta-existing-download:active{transform:translateY(1px);box-shadow:0 2px 0 #a95c28}
+.platform-card .beta-existing-download:focus-visible{outline:3px solid #fff0cf;outline-offset:4px}
+@media(max-width:480px){
+  .platform-card .beta-existing-download{min-height:58px;padding:13px 12px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .platform-card .beta-existing-download{transition:none}
+  .platform-card .beta-existing-download:hover,.platform-card .beta-existing-download:active{transform:none}
+}
