@@ -58,3 +58,27 @@
   .platform-card .beta-existing-download{transition:none}
   .platform-card .beta-existing-download:hover,.platform-card .beta-existing-download:active{transform:none}
 }
+
+/* Public privacy and data-deletion pages (static, accessible, zero forms). */
+.legal-page{padding:46px 0 80px;max-width:920px}
+.legal-page .download-title h1{font-size:clamp(32px,4.8vw,54px);line-height:1.1}
+.legal-card{margin-top:20px;border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:26px 28px;display:grid;gap:14px}
+.legal-card h2{font-size:clamp(21px,2.6vw,27px);color:var(--text)}
+.legal-card p{color:var(--muted);line-height:1.68}
+.legal-card strong{color:var(--text)}
+.legal-list,.legal-steps{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--muted);line-height:1.65}
+.legal-list li,.legal-steps li{padding-left:4px}
+.legal-link{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:650;overflow-wrap:anywhere}
+.legal-link:hover{color:#b2f1c6}
+.legal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.legal-note{font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:2px}
+.legal-meta{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.legal-meta>div{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.legal-meta dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:700}
+.legal-meta dd{margin:6px 0 0;color:var(--text);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .legal-page{padding:26px 0 54px}
+  .legal-card{padding:20px 18px;border-radius:18px}
+  .legal-meta{grid-template-columns:1fr}
+  .legal-actions{flex-direction:column;align-items:stretch}
+}
