@@ -13,6 +13,9 @@ Quando não existir link público oficial confirmado no Google Play, `/baixar/` 
 
 O botão “Já está no beta? Baixe aqui!” busca o link oficial do Google Play na página beta do próprio produto, sem duplicar o catálogo. Ele aparece somente quando existe um link de teste válido; não exige preencher e-mail e não envia mensagem.
 
-## Exclusão de dados — Pão Diário
+## Privacidade e exclusão de dados — Pão Diário
 
-A rota pública `/pao-diario/excluir-dados/` (`pao-diario/excluir-dados/index.html`) atende ao link de exclusão de dados do Google Play para o Pão Diário (sem criação de conta, com exclusão opcional de dados vinculados ao UUID da instalação). O texto espelha exclusivamente as fontes verificadas (`sharkwedy/holygpt` `public/privacidade.md` e `docs/pao-account-deletion-rollout.md`; `sharkwedy/holyverse_app` `docs/ios-account-deletion.md`), sem inventar prazos, sem coletar dados pessoais em formulário e sem declarar exclusão direta no Android/PWA enquanto não comprovada em produção. Ao atualizar o fluxo de exclusão no app ou no backend, sincronize a página e execute `node tests/pao-diario-deletion.cjs`.
+- **Política de Privacidade:** `/pao-diario/privacidade/` (`pao-diario/privacidade/index.html`) — política pública completa do Pão Diário (Android, iOS e PWA), auditada contra a build Android publicada (`2.0.4(33)` / `fe89a577`), `sharkwedy/holyverse_app` (`main`) e `sharkwedy/holygpt` (`public/privacidade.md`, `package.json`). Teste: `node tests/pao-diario-privacy.cjs`.
+- **Exclusão de dados:** `/pao-diario/excluir-dados/` (`pao-diario/excluir-dados/index.html`) — rota pública dedicada para exclusão opcional de dados vinculados ao UUID da instalação (`sharkwedy/holygpt` `public/privacidade.md` e `docs/pao-account-deletion-rollout.md`; `sharkwedy/holyverse_app` `docs/ios-account-deletion.md`). Teste: `node tests/pao-diario-deletion.cjs`.
+
+Ao alterar dependências, SDKs, permissões ou o fluxo de exclusão no app ou no backend, reaudite ambas as páginas e execute as duas suítes antes do push.
